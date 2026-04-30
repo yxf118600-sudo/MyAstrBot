@@ -203,6 +203,27 @@ DEFAULT_CONFIG = {
             "Do not try to use domain tools yourself. If no subagent fits, respond directly."
         ),
         "agents": [],
+        "dynamic_agents": {
+            "enabled": False,
+            "max_dynamic_subagent_count": 3,
+            "auto_cleanup_per_turn": True,
+            "tools_blacklist": [
+                "send_shared_context_for_main_agent",
+                "create_subagent",
+                "protect_subagent",
+                "unprotect_subagent",
+                "reset_subagent",
+                "remove_subagent",
+                "list_subagents",
+                "wait_for_subagent",
+                "view_shared_context",
+            ],
+            "tools_inherent": ["astrbot_execute_shell", "astrbot_execute_python"],
+        },
+        "shared_context_enabled": True,
+        "shared_context_maxlen": 300,
+        "subagent_history_maxlen": 300,
+        "execution_timeout": 1200,
     },
     "provider_stt_settings": {
         "enable": False,
